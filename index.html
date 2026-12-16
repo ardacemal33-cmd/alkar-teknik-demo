@@ -31,10 +31,30 @@ header{background:var(--card);border-bottom:1px solid var(--line);position:stick
 .srch button{border:0;background:var(--ac);color:#fff;padding:0 22px;font-weight:600;border-radius:999px;margin:4px}
 .ib{border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600;padding:8px;min-height:44px;position:relative;font-size:14px}
 .cnt{background:var(--ac);color:#fff;border-radius:20px;font-size:12px;padding:1px 7px;font-weight:700}
-nav.cats{border-top:1px solid var(--line)}
-nav.cats .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav.cats button{flex:none;border:0;background:none;color:var(--ink);padding:11px 12px;white-space:nowrap;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
-nav.cats button.on,nav.cats button:hover{border-color:var(--ac)}
+.mb{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px 0 12px;min-height:44px;font-weight:600;font-size:14px;flex:none}
+.mb:hover{border-color:var(--ink)}
+.dr{position:fixed;inset:0;z-index:60;background:rgb(0 0 0/.45);display:flex}
+.dr[hidden]{display:none}
+.drp{width:min(380px,88vw);background:var(--card);height:100%;overflow-y:auto;display:flex;flex-direction:column;animation:sl .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes sl{from{transform:translateX(-100%)}}
+.drh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drh b{font:600 22px 'Inter Tight';letter-spacing:-.02em}
+.drh button{width:44px;height:44px;border:0;background:var(--bg);border-radius:50%;color:var(--ink);font-size:16px}
+#nav button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 20px;text-align:left}
+#nav button:hover,#nav button.on{background:var(--bg)}
+#nav img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+#nav b{display:block;font-weight:600;font-size:15px}#nav small{color:var(--mut);font-size:13px}
+#nav i{font-style:normal;color:var(--mut)}
+.drf{padding:16px 20px;display:grid;gap:2px;margin-top:auto;background:var(--bg)}
+.drf button{border:0;background:none;color:var(--ink);text-align:left;padding:10px 0;font-weight:500;min-height:44px}
+.kick{font-size:15px;font-weight:600;color:var(--acd);margin:0 0 16px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.about h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.035em}
+.about p{color:var(--mut);font-size:17px;margin:16px 0 0;max-width:40em}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vals div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.vals b{display:block;font:600 19px 'Inter Tight';margin-bottom:6px}.vals span{color:var(--mut);font-size:15px}
+@media(max-width:760px){.mb span{display:none}.mb{padding:0 12px}.about,.vals{grid-template-columns:minmax(0,1fr)}}
 .btn{border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;padding:13px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
 .btn:hover{background:#b81b13}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.g:hover{background:var(--ink);color:var(--bg)}
@@ -179,13 +199,18 @@ th{width:38%;color:var(--mut);font-weight:600}
 <div class="top"><div class="w"><span>Hafta içi 16:00'ya kadar verilen siparişler aynı gün kargoda</span><span>1.500 TL üzeri kargo bedava</span><label class="b2bt"><input type="checkbox" id="b2b"> Bayi fiyatlarını göster (demo)</label></div></div>
 <header>
  <div class="w hd">
+  <button class="mb" id="mb" aria-label="Kategoriler menüsünü aç" aria-controls="dr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Kategoriler</span></button>
   <button class="logo" data-go="home" aria-label="Ana sayfa"><svg class="mark2" width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><path d="M23 2 43 12v30H35V16L23 10 11 16v26H3V12z" fill="#e1251b"/><text x="23" y="37" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="900" font-size="13" textLength="22" lengthAdjust="spacingAndGlyphs" fill="#e1251b">ATH</text></svg><span><b style="color:#e1251b">ALKAR TEKNİK</b><small>HIRDAVAT NALBURİYE</small></span></button>
   <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Ürün, marka veya ölçü ara: dübel, silikon, matkap..." aria-label="Ürün ara"><button>Ara</button></form>
   <button class="ib" data-go="acc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">Giriş / Üye ol</span></button>
   <button class="ib" data-go="cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span class="lbl">Sepetim</span><span class="cnt" id="cc">0</span></button>
  </div>
- <nav class="cats" aria-label="Kategoriler"><div class="w" id="nav"></div></nav>
 </header>
+<div class="dr" id="dr" hidden><aside class="drp" role="dialog" aria-modal="true" aria-label="Kategoriler">
+ <div class="drh"><b>Tüm kategoriler</b><button id="dx" aria-label="Menüyü kapat">✕</button></div>
+ <nav id="nav" aria-label="Kategoriler"></nav>
+ <div class="drf"><button data-c="all">Tüm ürünler</button><button data-go="acc">Bayi başvurusu</button><button data-go="acc">Sipariş takibi</button><button data-go="home" data-sss="1">Sık sorulan sorular</button></div>
+</aside></div>
 <main id="app"></main>
 <footer>
  <div class="w">
@@ -268,12 +293,16 @@ const card=p=>`<article class="pc">
 function home(){
  const best=[1,10,7,4,11,3,19,13];
  return `<section class="hero"><div class="w">
-  <div><h1>Ustanın aradığı her şey, kapına kadar.</h1>
-  <p>Hırdavat, nalbur ve teknik ürünlerde dükkândaki fiyatla online sipariş. Sepete ekle, kartla öde, ürünün kargoyla gelsin ya da mağazadan gel al.</p>
+  <div><p class="kick">Alkar Teknik · Hırdavat ve nalburiye</p><h1>Dürüst ürün, dürüst adres.</h1>
+  <p>Hırdavattan nalburiyeye, el aletinden teknik ürüne kadar ustanın ve esnafın ihtiyacı olan her şey Alkar Teknik'te. Dükkânımızdaki ürünler artık internette: sepete ekle, kartla öde, kargoyla gelsin ya da mağazadan teslim al.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-c="elektrikli">Ürünleri incele →</button><button class="btn g" data-go="acc">Bayi başvurusu</button></div>
   <div class="stats"><span>Kategori<b>8</b></span><span>Kargo<b>Aynı gün</b></span><span>Taksit<b>9 aya kadar</b></span><span>Fatura<b>Kurumsal</b></span></div></div>
   <div class="shelf"><img src="${IMG}img/hero.jpg" alt="Raflarında el aletleri ve hırdavat ürünleri dizili bir mağaza duvarı"><span>Binlerce ürün stokta</span></div></div></section>
- <section><div class="w"><div class="sh"><h2>Kategoriler</h2></div>
+ <section class="rv"><div class="w about">
+  <div><h2>Alkar Teknik'i tanıyın</h2><p>Mağazamızda hırdavat, nalburiye ve teknik ürünleri bir arada bulursunuz. Ustaya da, esnafa da, evinde tamir yapana da aynı özenle hizmet veriyoruz. Ürünü tanıtırız, doğru olanı öneririz, söz verdiğimiz gün teslim ederiz.</p></div>
+  <div class="vals"><div><b>Hırdavat</b><span>Vida, dübel, cıvata, bağlantı elemanları ve sarf malzemeleri</span></div><div><b>Nalburiye</b><span>Silikon, köpük, boya, fırça ve tadilat malzemeleri</span></div><div><b>Teknik ürünler</b><span>Elektrikli ve akülü aletler, kesici uçlar, ölçüm aletleri</span></div></div>
+ </div></section>
+ <section style="padding-top:0"><div class="w"><div class="sh"><h2>Kategoriler</h2></div>
   <div class="tiles">${C.map(c=>`<button class="tile" data-c="${c.id}"><span class="ic"><img src="${IMG}img/p${CP[c.id]}.jpg" alt="" loading="lazy"></span><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join('')}</div></div></section>
  <section class="rv" style="padding-top:0"><div class="w"><div class="sh"><h2>Çok satanlar</h2><button class="lk" data-c="all">Tüm ürünler →</button></div>
   <div class="grid">${best.map(i=>card(P.find(p=>p.id===i))).join('')}</div>
@@ -401,13 +430,19 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function render(top=true){
  const v=view.v;
  app.innerHTML=v==='home'?home():v==='list'?list(view.c,view.q):v==='prod'?prod(view.id):v==='cart'?cartV():v==='checkout'?checkout():v==='done'?done():acc();
- $('#nav').innerHTML=C.map(c=>`<button data-c="${c.id}" class="${view.v==='list'&&view.c===c.id?'on':''}">${c.n}</button>`).join('');
+ $('#nav').innerHTML=C.map(c=>`<button data-c="${c.id}" class="${view.v==='list'&&view.c===c.id?'on':''}"><img src="${IMG}img/p${CP[c.id]}.jpg" alt="" loading="lazy"><span><b>${c.n}</b><small>${c.d}</small></span><i>›</i></button>`).join('');
+ closeDr();
  $('#fc').innerHTML=C.slice(0,5).map(c=>`<button data-c="${c.id}">${c.n}</button>`).join('');
  $('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);
  if(top)window.scrollTo(0,0);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  if(v==='home'&&view.sss){$('#sss')?.scrollIntoView();view.sss=0}
 }
+function closeDr(){const d=$('#dr');if(!d.hidden){d.hidden=true;document.body.style.overflow='';$('#mb').focus({preventScroll:true})}}
+$('#mb').addEventListener('click',()=>{$('#dr').hidden=false;document.body.style.overflow='hidden';$('#dx').focus()});
+$('#dx').addEventListener('click',closeDr);
+$('#dr').addEventListener('click',e=>{if(e.target.id==='dr')closeDr()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDr()});
 let tt;
 function toast(m,showBtn=true){$('#tm').textContent=m;$('#toast button').style.display=showBtn?'':'none';$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),2800)}
 function add(id,q){const p=P.find(x=>x.id===id);const it=cart.find(i=>i.id===id);if(it)it.q+=q;else cart.push({id,q});save();$('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);toast(`Sepete eklendi: ${p.n}${q>1?` (${q} adet)`:''}`)}
@@ -415,7 +450,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,a');if(!t)return;
  const d=t.dataset;
  if(t.tagName==='A'&&t.getAttribute('href')==='#'){e.preventDefault();toast('Demo: gerçek bilgiler işletmeden alınınca bu bağlantı çalışacak.',false);return}
- if(d.go){e.preventDefault();view={v:d.go,sss:t.getAttribute('href')==='#sss'};$('#toast').classList.remove('on');render(!view.sss)}
+ if(d.go){e.preventDefault();view={v:d.go,sss:t.getAttribute('href')==='#sss'||!!d.sss};$('#toast').classList.remove('on');render(!view.sss)}
  else if(d.c){view={v:'list',c:d.c};render()}
  else if(d.p){view={v:'prod',id:+d.p};render()}
  else if(d.add){add(+d.add,1)}
