@@ -301,7 +301,7 @@ th{width:38%;color:var(--mut);font-weight:600}
 .hd-rep>small{color:var(--mut);letter-spacing:.1em;font-size:12px}.hd-rep>b{display:block;font-size:18px;margin:4px 0 14px}
 .hd-rep>div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
 .hd-rep img{width:44px;height:44px;border-radius:10px;object-fit:cover}.hd-rep span small{display:block;color:var(--mut)}.hd-rep em{font-style:normal;font-weight:600}
-.hd-rep p{display:flex;justify-content:space-between;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hd-rep .ok{color:var(--ok)}
+.hd-rep p{display:flex;justify-content:space-between;margin:0;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.hd-rep .gr{color:var(--ok)}
 .hd-nav{display:flex;align-items:center;gap:8px}.hd-nav span{color:var(--mut);margin-right:6px;font-variant-numeric:tabular-nums}
 .hd-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
 .hd-nav button:hover{background:var(--ink);color:var(--bg)}
@@ -530,7 +530,7 @@ function homeH(){
    <div class="hd-body"><div><div class="hd-bin"><img src="${IMG}img/p${CP[c.id]}.jpg" alt="" loading="lazy"><div><p>${c.d}. Stoktaki ürünleri incele, adetle ya da koliyle sipariş ver.</p><ul>${ps.map(p=>`<li><button data-p="${p.id}">${p.n}</button><span>${tl(price(p))}</span></li>`).join('')}</ul><button class="btn" data-c="${c.id}">${c.n} →</button></div></div></div></div></div>`}).join('')}</div></div></section>
  <section class="rv"><div class="w hd-steps"><div><p class="hd-lb">(Sipariş nasıl ilerler)</p><h2>Sepetten kapına, dört adımda</h2>
   <ol>${[['Sepete ekle','Ürünü seç, adedini ya da kolisini belirle'],['Güvenli öde','Kartla taksitli ya da havale ile, üye olmadan'],['Aynı gün hazırlık','16:00\'ya kadar gelen sipariş paketlenip kargoya verilir'],['Teslim ve fatura','1–3 iş günü içinde kapında, e-faturan e-postanda']].map((s,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('')}</ol></div>
-  <div class="hd-rep"><small>SİPARİŞ ÖZETİ</small><b>ALK-2417 · Örnek sipariş</b>${[[1,1],[10,12],[7,3]].map(x=>{const p=pp(x[0]);return `<div><img src="${IMG}img/p${p.id}.jpg" alt=""><span>${p.n}<small>${x[1]} adet</small></span><em>${tl(price(p)*x[1])}</em></div>`}).join('')}<p><span>Kargo</span><b>Ücretsiz</b></p><p><span>Durum</span><b class="ok">Kargoya verildi</b></p></div></div></section>
+  <div class="hd-rep"><small>SİPARİŞ ÖZETİ</small><b>ALK-2417 · Örnek sipariş</b>${[[1,1],[10,12],[7,3]].map(x=>{const p=pp(x[0]);return `<div><img src="${IMG}img/p${p.id}.jpg" alt=""><span>${p.n}<small>${x[1]} adet</small></span><em>${tl(price(p)*x[1])}</em></div>`}).join('')}<p><span>Kargo</span><b>Ücretsiz</b></p><p><span>Durum</span><b class="gr">Kargoya verildi</b></p></div></div></section>
  <section class="rv"><div class="w"><p class="hd-lb">(Çok satanlar)</p><div class="sh"><h2>Ustaların en çok aldıkları</h2><div class="hd-nav"><span id="hdc">01 / 08</span><button data-car="-1" aria-label="Önceki">←</button><button data-car="1" aria-label="Sonraki">→</button></div></div>
   <div class="hd-car" id="hdcar">${BEST.map(id=>card(pp(id))).join('')}</div>${NOTE}</div></section>
  ${b2bS()}${faqS('(Sık sorulanlar)')}`;
