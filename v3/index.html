@@ -369,6 +369,9 @@ th{width:38%;color:var(--mut);font-weight:600}
 .kr-strip{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;background:#f6f6f4;color:#3a3d40}
 .kr-logo{width:200px}
 
+.scroll{overflow-x:auto;max-width:100%}
+@media(max-width:420px){.hd>.ib[data-go=acc]{display:none}.hd{gap:8px}.logo .lgm{width:36px}.logo .lgt b{font-size:16px!important}}
+
 </style>
 </head>
 <body>
@@ -387,7 +390,7 @@ th{width:38%;color:var(--mut);font-weight:600}
 <div class="dr" id="dr" hidden><aside class="drp" role="dialog" aria-modal="true" aria-label="Kategoriler">
  <div class="drh"><b>Tüm kategoriler</b><button id="dx" aria-label="Menüyü kapat">✕</button></div>
  <nav id="nav" aria-label="Kategoriler"></nav>
- <div class="drf"><button data-c="all">Tüm ürünler</button><button data-go="acc">Bayi başvurusu</button><button data-go="acc">Sipariş takibi</button><button data-go="home" data-sss="1">Sık sorulan sorular</button></div>
+ <div class="drf"><button data-go="acc">Giriş / Üye ol</button><button data-c="all">Tüm ürünler</button><button data-go="acc">Bayi başvurusu</button><button data-go="acc">Sipariş takibi</button><button data-go="home" data-sss="1">Sık sorulan sorular</button></div>
 </aside></div>
 <main id="app"></main>
 <footer>
