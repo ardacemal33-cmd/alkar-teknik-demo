@@ -226,11 +226,11 @@ const P=[
  {id:13,c:'kesici',b:'Hais Pro',n:'Metal kesme diski 115 x 1 mm',p:22,s:600,pk:'25\'li paket: 495 TL'},
  {id:14,c:'kesici',b:'Grogh',n:'Beton matkap ucu seti 5–12 mm, 7 parça',p:285,s:35,pk:'1 set'},
  {id:15,c:'olcum',b:'Tyson',n:'Çelik şerit metre 5 m',p:139,s:80,pk:'1 adet'},
- {id:16,c:'olcum',b:'Apel',n:'Alüminyum su terazisi 60 cm',p:249,s:22,pk:'1 adet'},
+ {id:16,i:'level',c:'olcum',b:'Apel',n:'Alüminyum su terazisi 60 cm',p:249,s:22,pk:'1 adet'},
  {id:17,c:'boya',b:'Best',n:'Sprey boya, parlak siyah 400 ml',p:98,s:150,pk:'Koli: 12 adet'},
  {id:18,c:'boya',b:'Best',n:'Rulo fırça seti 25 cm, tavalı',p:165,s:0,pk:'1 set'},
  {id:19,c:'is',b:'Tyson',n:'Nitril kaplı iş eldiveni, 10 numara',p:45,s:400,pk:'12 çift: 486 TL'},
- {id:20,c:'is',b:'Tyson',n:'Koruyucu gözlük, şeffaf',p:75,s:90,pk:'1 adet'}];
+ {id:20,i:'goggles',c:'is',b:'Tyson',n:'Koruyucu gözlük, şeffaf',p:75,s:90,pk:'1 adet'}];
 const BR=['DMAX','SOUDAL','HAIS PRO','APEL','TYSON','GROGH','BEST'];
 const FREE=1500,SHIP=89,B2B=.82;
 const IC={
@@ -240,11 +240,13 @@ const IC={
  tube:'<svg viewBox="0 0 64 64"><rect x="20" y="14" width="24" height="44" rx="3" fill="#e1251b"/><rect x="20" y="26" width="24" height="16" fill="#fff"/><path d="M28 14l2-8h4l2 8z" fill="#2a302f"/><rect x="24" y="30" width="16" height="3" fill="#2a302f"/><rect x="24" y="35" width="10" height="2" fill="#8d9391"/></svg>',
  disc:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#3a4140"/><circle cx="32" cy="32" r="22" fill="none" stroke="#8d9391" stroke-width="2"/><circle cx="32" cy="32" r="7" fill="#f4f3ef"/><path d="M20 20h24v8H20z" fill="#e1251b"/></svg>',
  tape:'<svg viewBox="0 0 64 64"><rect x="8" y="14" width="38" height="38" rx="9" fill="#ffd84d"/><circle cx="27" cy="33" r="9" fill="#2a302f"/><rect x="44" y="40" width="16" height="8" fill="#c9cdc9"/><path d="M48 40v4M52 40v3M56 40v4" stroke="#2a302f" stroke-width="1.5"/></svg>',
- paint:'<svg viewBox="0 0 64 64"><rect x="20" y="16" width="24" height="42" rx="5" fill="#2a302f"/><rect x="25" y="8" width="14" height="8" rx="2" fill="#8d9391"/><rect x="28" y="4" width="8" height="5" fill="#e1251b"/><rect x="20" y="28" width="24" height="14" fill="#e1251b"/></svg>',
+ paint:'<svg viewBox="0 0 64 64"><rect x="20" y="16" width="24" height="42" rx="5" fill="#5a6361"/><rect x="25" y="8" width="14" height="8" rx="2" fill="#8d9391"/><rect x="28" y="4" width="8" height="5" fill="#e1251b"/><rect x="20" y="28" width="24" height="14" fill="#e1251b"/></svg>',
+ goggles:'<svg viewBox="0 0 64 64"><path d="M6 24h52v14a8 8 0 0 1-8 8H38l-6-6-6 6H14a8 8 0 0 1-8-8z" fill="#9fd3e6"/><path d="M6 24h52v6H6z" fill="#5a6361"/><path d="M13 33l7 7M44 33l7 7" stroke="#fff" stroke-width="3" opacity=".7"/></svg>',
+ level:'<svg viewBox="0 0 64 64"><rect x="4" y="24" width="56" height="16" rx="3" fill="#e1251b"/><rect x="24" y="27" width="16" height="10" rx="5" fill="#d9f27a"/><circle cx="32" cy="32" r="3" fill="#2a302f"/><rect x="8" y="30" width="8" height="4" rx="2" fill="#fff" opacity=".6"/></svg>',
  glove:'<svg viewBox="0 0 64 64"><path d="M18 58V30l-6-10a3 3 0 0 1 5-3l5 7V10a3 3 0 0 1 6 0v14V7a3 3 0 0 1 6 0v17V9a3 3 0 0 1 6 0v16-12a3 3 0 0 1 6 0v30a14 14 0 0 1-6 11v4z" fill="#ffd84d"/><path d="M18 46h30v12H18z" fill="#e1251b"/></svg>'};
 const tl=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
 const cat=id=>C.find(c=>c.id===id);
-const ic=p=>IC[cat(p.c).i];
+const ic=p=>IC[p.i||cat(p.c).i];
 let cart=[],b2b=false,view={v:'home'};
 try{cart=JSON.parse(localStorage.getItem('alkar-cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('alkar-cart',JSON.stringify(cart))}catch(e){}};
