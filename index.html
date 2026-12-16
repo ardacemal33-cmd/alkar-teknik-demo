@@ -7,13 +7,13 @@
 <meta name="claude:search" content="Tanıtım amaçlı bir hırdavat e-ticaret sitesi demosu. Ziyaretçi ürün arar, kategoriye göre süzer, ürün sayfasını açar, sepete ekler ve ödeme adımlarını sonuna kadar dener. Açık zemin, koyu antrasit yazı ve kırmızı vurgularla çizilmiş bir nalbur mağazası; online dükkan, web mağaza, sepet ve ödeme akışı örneği.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:light-dark(#f6f6f4,#121414);--card:light-dark(#ffffff,#1b1e1e);--ink:light-dark(#1d2222,#ecebe6);--mut:light-dark(#5c6363,#a3a9a7);--line:light-dark(#dcdad3,#2d3232);--ac:#e1251b;--acd:light-dark(#b81b13,#ff5a4e);--dk:#1d2222;--ok:light-dark(#1d7a46,#5ccf8d)}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.f{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{letter-spacing:-.03em;font-family:'Inter Tight','Inter Tight',sans-serif;line-height:1.05;margin:0}
 a{color:inherit}button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
@@ -24,47 +24,47 @@ button{cursor:pointer}
 header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .hd{display:flex;align-items:center;gap:20px;padding-block:14px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;border:0;background:none;color:var(--ink);padding:0}
-.logo b{font:900 26px/1 Archivo;letter-spacing:-.02em}.logo small{display:block;font:600 11px/1.2 Inter;color:var(--mut)}
+.logo b{font:800 27px/1 'Inter Tight';letter-spacing:-.02em}.logo small{display:block;font:600 11px/1.2 'Inter Tight';color:var(--mut)}
 .mark{width:40px;height:40px;background:var(--ac);display:grid;place-items:center;border-radius:6px}
-.srch{flex:1;display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--card)}
+.srch{flex:1;display:flex;border:1px solid var(--line);border-radius:999px;background:var(--bg);overflow:hidden;background:var(--card)}
 .srch input{flex:1;border:0;padding:11px 14px;background:transparent;color:var(--ink);outline:0}
-.srch button{border:0;background:var(--ink);color:var(--bg);padding:0 18px;font-weight:600}
+.srch button{border:0;background:var(--ac);color:#fff;padding:0 22px;font-weight:600;border-radius:999px;margin:4px}
 .ib{border:0;background:none;color:var(--ink);display:flex;align-items:center;gap:8px;font-weight:600;padding:8px;min-height:44px;position:relative;font-size:14px}
 .cnt{background:var(--ac);color:#fff;border-radius:20px;font-size:12px;padding:1px 7px;font-weight:700}
 nav.cats{border-top:1px solid var(--line)}
 nav.cats .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.cats button{flex:none;border:0;background:none;color:var(--ink);padding:11px 12px;white-space:nowrap;font-weight:600;font-size:14px;border-bottom:3px solid transparent}
 nav.cats button.on,nav.cats button:hover{border-color:var(--ac)}
-.btn{border:0;border-radius:8px;background:var(--ac);color:#fff;font-weight:700;padding:13px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn{border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;padding:13px 22px;min-height:46px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
 .btn:hover{background:#b81b13}.btn.g{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.g:hover{background:var(--ink);color:var(--bg)}
 /* hero */
 .hero{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:48px}
-.hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:900;letter-spacing:-.025em}
+.hero h1{font-size:clamp(42px,6vw,80px);font-weight:500;letter-spacing:-.04em;line-height:1}
 .hero p{color:var(--mut);font-size:18px;max-width:34em;margin:18px 0 26px}
 
 
 .ticks{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;font-size:14px;color:var(--mut)}
 .ticks span::before{content:"✓ ";color:#ff6a5f;font-weight:700}
-.shelf{background:#2a302f;border-radius:14px;aspect-ratio:1.25;position:relative;overflow:hidden}
+.shelf{border-radius:24px;aspect-ratio:1.2;position:relative;overflow:hidden;background:#2a302f}.shelf img{width:100%;height:100%;object-fit:cover;display:block}.shelf span{position:absolute;left:16px;bottom:16px;background:var(--ac);color:#fff;font:800 20px/1 'Inter Tight';padding:10px 14px;border-radius:6px;text-transform:uppercase}
 .shelf svg{width:100%;height:100%;display:block}
 section{padding-block:52px}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-.sh h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.02em}
+.sh h2{font-size:clamp(30px,4vw,48px);font-weight:500;letter-spacing:-.035em}
 .lk{background:none;border:0;color:var(--acd);font-weight:700;padding:8px 0;min-height:44px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:left;color:var(--ink);display:flex;align-items:center;gap:14px;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:left;color:var(--ink);display:flex;align-items:center;gap:14px;transition:transform .2s cubic-bezier(.2,.7,.2,1),border-color .2s}
 .tile:hover{transform:translateY(-3px);border-color:var(--ink)}
-.tile .ic{width:54px;height:54px;flex:none;background:var(--bg);border-radius:10px;display:grid;place-items:center}
-.tile b{font-family:Archivo;font-size:17px;display:block}.tile small{color:var(--mut);font-size:13px}
+.tile .ic{width:64px;height:64px;flex:none;border-radius:10px;overflow:hidden}.tile .ic img{width:100%;height:100%;object-fit:cover}
+.tile b{font-family:'Inter Tight';font-size:18px;font-weight:600;display:block}.tile small{color:var(--mut);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s,transform .2s cubic-bezier(.2,.7,.2,1)}
 .pc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgb(0 0 0/.09)}
 .pi{background:var(--bg);aspect-ratio:1.15;display:grid;place-items:center;position:relative;border:0;padding:0;width:100%;cursor:pointer}
-.pi svg{width:58%;height:auto}
+.pi img,.gal img,.ci .th img{width:100%;height:100%;object-fit:cover;display:block}.pi{overflow:hidden}.pi img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.pc:hover .pi img{transform:scale(1.05)}
 .bd{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--ac);color:#fff}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ac);color:#fff}
 .tag.k{background:var(--dk);color:#fff}.tag.o{background:#8d9391;color:#fff}
 .pb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .br{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
@@ -72,17 +72,17 @@ section{padding-block:52px}
 .pn:hover{text-decoration:underline}
 .pk{font-size:13px;color:var(--mut)}
 .pr{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pr b{font:800 21px/1 Archivo}.pr s{color:var(--mut);font-size:14px}.pr i{font-style:normal;font-size:12px;color:var(--mut)}
+.pr b{font:800 21px/1 'Inter Tight'}.pr s{color:var(--mut);font-size:14px}.pr i{font-style:normal;font-size:12px;color:var(--mut)}
 .bp{font-size:13px;color:var(--ok);font-weight:600}
 .add{margin-top:10px;width:100%;padding:11px}
 .add[disabled]{background:#8d9391;cursor:not-allowed}
 .brands{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.brands div{scroll-snap-align:start;flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px 26px;font:900 20px Archivo;letter-spacing:.02em;color:var(--ink)}
+.brands div{scroll-snap-align:start;flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:18px 26px;font:900 20px 'Inter Tight';letter-spacing:.02em;color:var(--ink)}
 .band{background:var(--ac);color:#fff}
 .band .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:30px}
-.band b{font:800 19px Archivo;display:block;margin-bottom:4px}.band span{font-size:14px;opacity:.9}
+.band b{font:800 19px 'Inter Tight';display:block;margin-bottom:4px}.band span{font-size:14px;opacity:.9}
 .b2b{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px;align-items:center}
-.b2b h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.b2b h2{font-size:clamp(28px,3.6vw,44px);font-weight:500}
 .b2b ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .b2b li{padding:12px 14px;background:var(--bg);border-radius:8px;font-weight:500}
 details{border-bottom:1px solid var(--line);padding:16px 0}
@@ -90,16 +90,16 @@ summary{font-weight:700;cursor:pointer;font-size:17px}
 details p{margin:10px 0 0;color:var(--mut);max-width:70ch}
 footer{background:var(--dk);color:#c4c8c5;padding-block:44px 20px;margin-top:40px}
 footer .w>div:first-child{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
-footer h4{color:#fff;margin:0 0 10px;font-family:Archivo}
+footer h4{color:#fff;margin:0 0 10px;font-family:'Inter Tight'}
 footer a,footer button{display:block;color:#c4c8c5;text-decoration:none;font-size:14px;padding:4px 0;background:none;border:0;text-align:left}
-footer .big{font:900 clamp(48px,11vw,150px)/.9 Archivo;color:#2b3231;letter-spacing:-.04em;margin-top:34px;white-space:nowrap;overflow:hidden}
+footer .big{font:600 clamp(48px,11vw,150px)/.9 'Inter Tight';color:#2b3231;letter-spacing:-.04em;margin-top:34px;white-space:nowrap;overflow:hidden}
 .legal{border-top:1px solid #333a39;margin-top:18px;padding-top:14px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 /* list view */
 .crumb{font-size:14px;color:var(--mut);padding-top:22px}
 .crumb button{background:none;border:0;color:var(--mut);padding:0;text-decoration:underline;font-size:14px}
 .lay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;padding-block:22px 40px}
 .flt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;align-self:start;position:sticky;top:140px}
-.flt h4{margin:14px 0 8px;font-family:Archivo}.flt h4:first-child{margin-top:0}
+.flt h4{margin:14px 0 8px;font-family:'Inter Tight'}.flt h4:first-child{margin-top:0}
 .flt label{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:15px;cursor:pointer}
 .flt input{width:18px;height:18px;accent-color:var(--ac)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
@@ -109,11 +109,11 @@ select{padding:10px 12px;border:1px solid var(--line);border-radius:8px;backgrou
 /* product */
 .pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-block:22px 30px}
 .gal{background:var(--card);border:1px solid var(--line);border-radius:14px;aspect-ratio:1;display:grid;place-items:center;position:relative}
-.gal svg{width:62%}
-.pd h1{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;margin:6px 0 10px}
+.gal{overflow:hidden}
+.pd h1{font-size:clamp(30px,3.6vw,46px);font-weight:500;letter-spacing:-.035em;margin:6px 0 10px}
 .meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
 .price{margin:22px 0 6px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.price b{font:900 40px/1 Archivo}.price s{color:var(--mut);font-size:18px}
+.price b{font:900 40px/1 'Inter Tight'}.price s{color:var(--mut);font-size:18px}
 .kdv{font-size:14px;color:var(--mut)}
 .stk{margin:16px 0;font-weight:600}.stk.y{color:var(--ok)}.stk.n{color:var(--acd)}
 .buy{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
@@ -132,14 +132,14 @@ th{width:38%;color:var(--mut);font-weight:600}
 .cl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding-block:22px 40px;align-items:start}
 .ci{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 .ci .th{background:var(--bg);border-radius:8px;aspect-ratio:1;display:grid;place-items:center}
-.ci .th svg{width:70%}
+.ci .th{overflow:hidden}
 .ci .r{display:flex;flex-direction:column;align-items:end;gap:8px}
 .ci .x{background:none;border:0;color:var(--mut);font-size:13px;text-decoration:underline;min-height:32px}
 .qty.s button{width:36px;font-size:17px}.qty.s input{width:40px}
 .sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:140px}
 .sum h3{font-size:22px;margin-bottom:14px}
 .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
-.row.t{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:20px;font-family:Archivo}
+.row.t{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:800;font-size:20px;font-family:'Inter Tight'}
 .prog{background:var(--bg);border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
 .prog div{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
@@ -169,15 +169,17 @@ th{width:38%;color:var(--mut);font-weight:600}
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.lay{grid-template-columns:minmax(0,1fr)}.flt{position:static}.cl{grid-template-columns:minmax(0,1fr)}.sum{position:static}footer .w>div:first-child{grid-template-columns:1fr 1fr}.band .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero .w,.pd,.b2b{grid-template-columns:minmax(0,1fr)}.grid,.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hd{flex-wrap:wrap;gap:10px}.srch{order:3;flex-basis:100%}.hd .lbl{display:none}.hero .w{padding-block:32px}.fg{grid-template-columns:minmax(0,1fr)}.b2b{padding:22px}section{padding-block:36px}.pr b{font-size:18px}.top .w span:nth-child(2){display:none}}
 @media(max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}.ci{grid-template-columns:64px minmax(0,1fr)}.ci .r{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}footer .w>div:first-child{grid-template-columns:1fr}}
+.stats{display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;font-size:14px;color:var(--mut)}.stats b{color:var(--ink);font-size:17px;margin-left:6px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="demo">Tanıtım taslağı: ürünler, fiyatlar ve iletişim bilgileri örnektir. Gerçek satış yapılmaz. <a href="v2/" style="font-weight:700">Lacivert versiyonu gör →</a></div>
+<div class="demo">Tanıtım taslağı: ürünler, fiyatlar ve iletişim bilgileri örnektir. Gerçek satış yapılmaz. <a href="v2/" style="font-weight:700">Siyah versiyonu gör →</a></div>
 <div class="top"><div class="w"><span>Hafta içi 16:00'ya kadar verilen siparişler aynı gün kargoda</span><span>1.500 TL üzeri kargo bedava</span><label class="b2bt"><input type="checkbox" id="b2b"> Bayi fiyatlarını göster (demo)</label></div></div>
 <header>
  <div class="w hd">
-  <button class="logo" data-go="home" aria-label="Ana sayfa"><svg class="mark2" width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><path d="M23 2 43 12v30H35V16L23 10 11 16v26H3V12z" fill="#e1251b"/><text x="23" y="37" text-anchor="middle" font-family="Archivo,Arial" font-weight="900" font-size="13" textLength="22" lengthAdjust="spacingAndGlyphs" fill="#e1251b">ATH</text></svg><span><b style="color:#e1251b">ALKAR TEKNİK</b><small>HIRDAVAT NALBURİYE</small></span></button>
+  <button class="logo" data-go="home" aria-label="Ana sayfa"><svg class="mark2" width="46" height="44" viewBox="0 0 46 44" aria-hidden="true"><path d="M23 2 43 12v30H35V16L23 10 11 16v26H3V12z" fill="#e1251b"/><text x="23" y="37" text-anchor="middle" font-family="Inter Tight,Arial" font-weight="900" font-size="13" textLength="22" lengthAdjust="spacingAndGlyphs" fill="#e1251b">ATH</text></svg><span><b style="color:#e1251b">ALKAR TEKNİK</b><small>HIRDAVAT NALBURİYE</small></span></button>
   <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Ürün, marka veya ölçü ara: dübel, silikon, matkap..." aria-label="Ürün ara"><button>Ara</button></form>
   <button class="ib" data-go="acc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">Giriş / Üye ol</span></button>
   <button class="ib" data-go="cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span class="lbl">Sepetim</span><span class="cnt" id="cc">0</span></button>
@@ -246,7 +248,9 @@ const IC={
  glove:'<svg viewBox="0 0 64 64"><path d="M18 58V30l-6-10a3 3 0 0 1 5-3l5 7V10a3 3 0 0 1 6 0v14V7a3 3 0 0 1 6 0v17V9a3 3 0 0 1 6 0v16-12a3 3 0 0 1 6 0v30a14 14 0 0 1-6 11v4z" fill="#ffd84d"/><path d="M18 46h30v12H18z" fill="#e1251b"/></svg>'};
 const tl=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL';
 const cat=id=>C.find(c=>c.id===id);
-const ic=p=>IC[p.i||cat(p.c).i];
+const IMG=document.documentElement.dataset.base||'';
+const ic=p=>`<img src="${IMG}img/p${p.id}.jpg" alt="${p.n}" loading="lazy">`;
+const CP={elektrikli:1,el:6,baglanti:8,kimyasal:10,kesici:13,olcum:15,boya:18,is:19};
 let cart=[],b2b=false,view={v:'home'};
 try{cart=JSON.parse(localStorage.getItem('alkar-cart')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('alkar-cart',JSON.stringify(cart))}catch(e){}};
@@ -267,11 +271,11 @@ function home(){
   <div><h1>Ustanın aradığı her şey, kapına kadar.</h1>
   <p>Hırdavat, nalbur ve teknik ürünlerde dükkândaki fiyatla online sipariş. Sepete ekle, kartla öde, ürünün kargoyla gelsin ya da mağazadan gel al.</p>
   <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-c="elektrikli">Ürünleri incele →</button><button class="btn g" data-go="acc">Bayi başvurusu</button></div>
-  <div class="ticks"><span>Kartla taksitli ödeme</span><span>Aynı gün kargo</span><span>Kurumsal fatura</span></div></div>
-  <div class="shelf" aria-hidden="true">${shelf()}</div></div></section>
+  <div class="stats"><span>Kategori<b>8</b></span><span>Kargo<b>Aynı gün</b></span><span>Taksit<b>9 aya kadar</b></span><span>Fatura<b>Kurumsal</b></span></div></div>
+  <div class="shelf"><img src="${IMG}img/hero.jpg" alt="Raflarında el aletleri ve hırdavat ürünleri dizili bir mağaza duvarı"><span>Binlerce ürün stokta</span></div></div></section>
  <section><div class="w"><div class="sh"><h2>Kategoriler</h2></div>
-  <div class="tiles">${C.map(c=>`<button class="tile" data-c="${c.id}"><span class="ic">${IC[c.i].replace('<svg','<svg width="40" height="40"')}</span><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join('')}</div></div></section>
- <section style="padding-top:0"><div class="w"><div class="sh"><h2>Çok satanlar</h2><button class="lk" data-c="all">Tüm ürünler →</button></div>
+  <div class="tiles">${C.map(c=>`<button class="tile" data-c="${c.id}"><span class="ic"><img src="${IMG}img/p${CP[c.id]}.jpg" alt="" loading="lazy"></span><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join('')}</div></div></section>
+ <section class="rv" style="padding-top:0"><div class="w"><div class="sh"><h2>Çok satanlar</h2><button class="lk" data-c="all">Tüm ürünler →</button></div>
   <div class="grid">${best.map(i=>card(P.find(p=>p.id===i))).join('')}</div>
   <p class="note">Ürünler, stoklar ve fiyatlar örnektir; işletmenin gerçek listesiyle değiştirilecek.</p></div></section>
  <div class="band"><div class="w">
@@ -279,13 +283,13 @@ function home(){
   <div><b>Hızlı kargo</b><span>16:00'ya kadar verilen sipariş aynı gün yola çıkar</span></div>
   <div><b>Mağazadan teslim</b><span>Online öde, dükkândan hemen al</span></div>
   <div><b>Kolay iade</b><span>14 gün içinde koşulsuz cayma hakkı</span></div></div></div>
- <section><div class="w"><div class="sh"><h2>Çalıştığımız markalar</h2></div>
+ <section class="rv"><div class="w"><div class="sh"><h2>Çalıştığımız markalar</h2></div>
   <div class="brands">${BR.map(b=>`<div>${b}</div>`).join('')}</div></div></section>
- <section style="padding-top:0"><div class="w"><div class="b2b">
+ <section class="rv" style="padding-top:0"><div class="w"><div class="b2b">
   <div><h2>Esnaf ve ustalara bayi fiyatı</h2><p style="color:var(--mut);margin:14px 0 20px">Vergi levhanla bayi üyeliğine başvur. Onaylandıktan sonra giriş yaptığında tüm ürünlerde toptan fiyatları görürsün, koli bazında sipariş verirsin.</p><button class="btn" data-go="acc">Bayi başvurusu yap</button></div>
   <ul><li>Tüm ürünlerde bayiye özel fiyat</li><li>Koli ve paket bazında sipariş</li><li>Şirket adına e-fatura</li><li>Geçmiş siparişlerden tek tıkla tekrar sipariş</li></ul></div>
   <p class="note">Bu demoda üst şeritteki "Bayi fiyatlarını göster" kutusu, bayi girişi yapılmış hâli gösterir.</p></div></section>
- <section id="sss" style="padding-top:0"><div class="w" style="max-width:860px"><div class="sh"><h2>Sık sorulan sorular</h2></div>
+ <section id="sss" class="rv" style="padding-top:0"><div class="w" style="max-width:860px"><div class="sh"><h2>Sık sorulan sorular</h2></div>
   ${[['Siparişim ne zaman kargoya verilir?','Hafta içi saat 16:00\'ya kadar verilen siparişler aynı gün kargoya teslim edilir. Teslimat genellikle 1–3 iş günü sürer.'],['Kargo ücreti ne kadar?','1.500 TL ve üzeri siparişlerde kargo ücretsizdir. Altındaki siparişlerde sabit 89 TL kargo ücreti alınır.'],['Fiyatlara KDV dahil mi?','Evet, sitedeki bütün fiyatlar KDV dahildir. Kurumsal fatura istersen ödeme adımında şirket bilgilerini girmen yeterli.'],['Online alıp mağazadan teslim alabilir miyim?','Evet. Ödeme adımında "Mağazadan teslim al" seçeneğini seç; siparişin hazır olunca SMS ile haber veririz.'],['Toptan veya bayi fiyatı alabilir miyim?','Esnaf ve ustalar vergi levhasıyla bayi üyeliğine başvurabilir. Onaylanan hesaplar tüm ürünlerde bayi fiyatlarını görür.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}
  </div></section>`;
 }
@@ -294,7 +298,7 @@ function shelf(){
  let s='<svg viewBox="0 0 500 400">';
  [130,260,390].forEach(y=>s+=`<rect x="20" y="${y}" width="460" height="10" fill="#4a5250"/><rect x="20" y="${y+10}" width="460" height="4" fill="#1d2222"/>`);
  k.forEach((t,i)=>{const r=Math.floor(i/3),c=i%3;s+=`<g transform="translate(${50+c*145},${18+r*130}) scale(1.75)">${IC[t].replace(/<\/?svg[^>]*>/g,'')}</g>`});
- s+='<rect x="330" y="28" width="130" height="40" rx="6" fill="#e1251b"/><text x="395" y="54" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#fff">STOKTA</text></svg>';
+ s+='<rect x="330" y="28" width="130" height="40" rx="6" fill="#e1251b"/><text x="395" y="54" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="17" fill="#fff">STOKTA</text></svg>';
  return s;
 }
 function list(cid,q){
@@ -384,7 +388,7 @@ function done(){
  return `<div class="ok"><div class="c"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
  <h1>Siparişin alındı</h1><p>Sipariş numaran <b>${o.no}</b>. Onay e-postası ve SMS gönderildi.</p>
  <p style="color:var(--mut)">${o.dl==='store'?'Siparişin hazırlandığında mağazadan teslim alabilirsin, SMS ile haber vereceğiz.':'Kargoya verildiğinde takip numarası SMS ile gelecek.'} ${o.pay==='eft'?'Havale bilgileri e-postanda.':''} E-faturan e-posta adresine gönderilecek.</p>
- <p style="font:800 26px Archivo;margin:20px 0">${tl(o.tot)}</p>
+ <p style="font:800 26px 'Inter Tight';margin:20px 0">${tl(o.tot)}</p>
  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn" data-go="home">Ana sayfaya dön</button><button class="btn g" data-go="acc">Siparişlerim</button></div>
  <p class="note">Demo: bu ekran gerçek sitede ödeme başarılı olduğunda görünür.</p></div>`;
 }
@@ -401,6 +405,7 @@ function render(top=true){
  $('#fc').innerHTML=C.slice(0,5).map(c=>`<button data-c="${c.id}">${c.n}</button>`).join('');
  $('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);
  if(top)window.scrollTo(0,0);
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  if(v==='home'&&view.sss){$('#sss')?.scrollIntoView();view.sss=0}
 }
 let tt;
