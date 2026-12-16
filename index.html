@@ -257,14 +257,14 @@ th{width:38%;color:var(--mut);font-weight:600}
 .hd-card{position:relative;border-radius:28px;overflow:hidden;min-height:clamp(520px,78vh,760px);display:flex;align-items:flex-end;color:#fff;isolation:isolate}
 .hd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb 14s ease-out both}
 @keyframes kb{from{transform:scale(1.12)}}
-.hd-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.05) 30%,rgb(0 0 0/.72))}
-.hd-word{position:absolute;top:2%;left:0;right:0;text-align:center;font:600 clamp(90px,22vw,320px)/.85 'Inter Tight';letter-spacing:-.06em;color:rgb(255 255 255/.9);mix-blend-mode:overlay;animation:wu 1.2s cubic-bezier(.2,.7,.2,1) both}
+.hd-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.45),rgb(0 0 0/.25) 35%,rgb(0 0 0/.82))}
+.hd-word{position:absolute;top:2%;left:0;right:0;text-align:center;font:600 clamp(90px,22vw,320px)/.85 'Inter Tight';letter-spacing:-.06em;color:rgb(255 255 255/.92);text-shadow:0 6px 40px rgb(0 0 0/.35);animation:wu 1.2s cubic-bezier(.2,.7,.2,1) both}
 @keyframes wu{from{opacity:0;transform:translateY(60px)}}
 .hd-in{padding:34px;flex:1}
 .hd-pill{display:inline-flex;align-items:center;gap:8px;background:rgb(255 255 255/.14);backdrop-filter:blur(8px);border:1px solid rgb(255 255 255/.25);border-radius:999px;padding:7px 14px;font-size:14px}
 .hd-pill i{width:8px;height:8px;border-radius:50%;background:#ff6a5f}.hd-pill i.g{background:#c8f169}
 .hd-pill.d{margin-top:18px;background:rgb(0 0 0/.35)}
-.hd-h{font-size:clamp(42px,6.4vw,88px);font-weight:500;letter-spacing:-.045em;line-height:.98;margin:18px 0 0;color:#fff}
+.hd-h{font-size:clamp(42px,6.4vw,88px);font-weight:500;letter-spacing:-.045em;line-height:.98;margin:18px 0 0;color:#fff;text-shadow:0 4px 30px rgb(0 0 0/.45)}
 .hd-h span{display:block;animation:wu .9s cubic-bezier(.2,.7,.2,1) both}.hd-h span+span{animation-delay:.12s}
 .hd-side{position:absolute;right:28px;bottom:30px;width:min(340px,40%);background:rgb(255 255 255/.94);color:#1d2222;border-radius:20px;padding:20px}
 .hd-side p{margin:0 0 14px;font-size:15px}
