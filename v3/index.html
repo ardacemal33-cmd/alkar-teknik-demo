@@ -372,17 +372,55 @@ th{width:38%;color:var(--mut);font-weight:600}
 .scroll{overflow-x:auto;max-width:100%}
 @media(max-width:420px){.hd>.ib[data-go=acc]{display:none}.hd{gap:8px}.logo .lgm{width:36px}.logo .lgt b{font-size:16px!important}}
 
+.b2bt button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;padding:4px 2px;cursor:pointer}
+.b2bt b{color:#ffd84d}
+.bay{border:2px solid var(--ac)}
+.bsteps{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:b}
+.bsteps li{counter-increment:b;background:var(--bg);border-radius:10px;padding:12px 14px}
+.bsteps li::before{content:counter(b);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;font-size:13px;margin-bottom:6px}
+.bsteps b{display:block}.bsteps span{color:var(--mut);font-size:14px}
+.bp-w{padding-bottom:48px}
+.bp-hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:14px 0 22px}
+.bp-hd h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin:0 0 6px}
+.bp-s{margin:0;color:var(--mut)}.bp-s b{color:var(--ac)}
+.bp-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bp-cards>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.bp-cards small{color:var(--mut);font-size:13px;display:block}
+.bp-cards b{display:block;font:700 26px/1.2 'Inter Tight',sans-serif;margin:6px 0}
+.bp-cards span{color:var(--mut);font-size:13px}
+.bp-bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 8px}.bp-bar i{display:block;height:100%;background:var(--ac)}
+.bp-sec{padding-block:30px 0}
+.bp-sec .sh h2{font-size:clamp(24px,2.6vw,32px)}
+.bp-tb{min-width:640px}
+.bp-tb td{vertical-align:middle}
+.bp-tb td small{display:block;color:var(--mut);font-size:12px}
+.bp-tb td s{display:block;color:var(--mut);font-size:12px}
+.bp-tb input{width:80px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+.gr{color:var(--ok);font-weight:600}.no{color:var(--acd);font-weight:600}
+.bp-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.bp-ord{display:flex;justify-content:space-between;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.bp-ord small{display:block;color:var(--mut);font-size:13px}.bp-ord span{display:block;font-size:14px;margin-top:4px}
+.bp-ord>div:last-child{display:flex;flex-direction:column;align-items:end;gap:8px;flex:none}
+.bp-ord .btn{padding:8px 14px;min-height:40px;font-size:14px}
+.bp-cari{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bp-cari>div{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.bp-cari span{color:var(--mut)}.bp-cari b{font-weight:500}.bp-cari em{font-style:normal;font-weight:700}
+.bp-tot{background:var(--bg)}.bp-tot b{font-weight:700!important}
+.isb2b .bp{color:var(--ac)}
+@media(max-width:980px){.bp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.bp-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bsteps{grid-template-columns:minmax(0,1fr)}.bp-ord{flex-direction:column}.bp-ord>div:last-child{align-items:start;flex-direction:row;justify-content:space-between}}
+
 </style>
 </head>
 <body>
 <div class="demo">Tanıtım taslağı: ürünler, fiyatlar ve iletişim bilgileri örnektir. Gerçek satış yapılmaz. <span class="vs">Tasarımlar: <a href="../">Klasik beyaz</a> <a href="../v2/">Klasik siyah</a> <a href="../v3/" class="on">Sade</a> <a href="../v4/">Endüstriyel</a></span></div>
-<div class="top"><div class="w"><span>Hafta içi 16:00'ya kadar verilen siparişler aynı gün kargoda</span><span>1.500 TL üzeri kargo bedava</span><label class="b2bt"><input type="checkbox" id="b2b"> Bayi fiyatlarını göster (demo)</label></div></div>
+<div class="top"><div class="w"><span>Hafta içi 16:00'ya kadar verilen siparişler aynı gün kargoda</span><span>1.500 TL üzeri kargo bedava</span><span class="b2bt" id="b2bt"></span></div></div>
 <header>
  <div class="w hd">
   <button class="mb" id="mb" aria-label="Kategoriler menüsünü aç" aria-controls="dr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Kategoriler</span></button>
   <button class="logo" data-go="home" aria-label="Alkar Teknik ana sayfa"><svg class="lg lgm" viewBox="0 0 200 162" aria-hidden="true"><path class="r" d="M8 52 100 6l92 46v22l-92-46L8 74z"/><rect class="r" x="8" y="74" width="15" height="84"/><rect class="r" x="177" y="74" width="15" height="84"/><rect class="r" x="93" y="26" width="14" height="22"/><text class="r" x="100" y="156" text-anchor="middle" font-family="Barlow Condensed,Impact,sans-serif" font-weight="900" font-size="104" textLength="138" lengthAdjust="spacingAndGlyphs" style="font-family:'Barlow Condensed',Impact,sans-serif">ATH</text></svg><span class="lgt"><b>ALKAR TEKNİK</b><small>HIRDAVAT NALBURİYE</small></span></button>
   <form class="srch" id="sf" role="search"><input id="q" type="search" placeholder="Ürün, marka veya ölçü ara: dübel, silikon, matkap..." aria-label="Ürün ara"><button>Ara</button></form>
-  <button class="ib" data-go="acc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">Giriş / Üye ol</span></button>
+  <button class="ib" data-go="acc" id="accb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span class="lbl">Giriş / Üye ol</span></button>
   <button class="ib" data-go="cart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span class="lbl">Sepetim</span><span class="cnt" id="cc">0</span></button>
  </div>
 </header>
@@ -481,7 +519,7 @@ const faqS=(t='Sık sorulan sorular')=>`<section id="sss" class="rv"><div class=
 const b2bS=()=>`<section class="rv" style="padding-top:0"><div class="w"><div class="b2b">
  <div><h2>Esnaf ve ustalara bayi fiyatı</h2><p style="color:var(--mut);margin:14px 0 20px">Vergi levhanla bayi üyeliğine başvur. Onaylandıktan sonra giriş yaptığında tüm ürünlerde toptan fiyatları görürsün, koli bazında sipariş verirsin.</p><button class="btn" data-go="acc">${roll('Bayi başvurusu yap')}</button></div>
  <ul><li>Tüm ürünlerde bayiye özel fiyat</li><li>Koli ve paket bazında sipariş</li><li>Şirket adına e-fatura</li><li>Geçmiş siparişlerden tek tıkla tekrar sipariş</li></ul></div>
- <p class="note">Bu demoda üst şeritteki "Bayi fiyatlarını göster" kutusu, bayi girişi yapılmış hâli gösterir.</p></div></section>`;
+ <p class="note">Demo: üst şeritteki "Bayi girişi" ile örnek bir bayi hesabı açılır; bayi fiyatları, cari hesap ve hızlı sipariş ekranı görünür.</p></div></section>`;
 const NOTE='<p class="note">Ürünler, stoklar ve fiyatlar örnektir; işletmenin gerçek listesiyle değiştirilecek.</p>';
 const marq=(items,cls)=>`<div class="mq ${cls||''}" aria-hidden="true"><div class="mqt">${[0,1].map(()=>`<span>${items.map(x=>`<b>${x}</b>`).join('<i>◆</i>')}<i>◆</i></span>`).join('')}</div></div>`;
 
@@ -653,7 +691,7 @@ function cartV(){
 }
 function checkout(){
  if(!cart.length)return cartV();
- const dl=view.dl||'cargo',inv=view.inv||'ind',pay=view.pay||'card';
+ const dl=view.dl||'cargo',inv=view.inv||(b2b?'corp':'ind'),pay=view.pay||(b2b?'cari':'card');
  const fld=(l,id,t='text',cl='',ac='')=>`<div class="fld ${cl}"><label for="${id}">${l}</label><input id="${id}" type="${t}" ${ac?`autocomplete="${ac}"`:''} required></div>`;
  return `<div class="w"><div class="steps"><span>1. Sepet</span><span class="on">2. Teslimat ve fatura</span><span class="on">3. Ödeme</span></div>
  <form class="cl" id="cf"><div>
@@ -668,6 +706,7 @@ function checkout(){
  <label class="opt"><input type="radio" name="inv" value="corp" ${inv==='corp'?'checked':''}><span><b>Kurumsal (şirket adına)</b><small>E-fatura şirketinize kesilir</small></span></label>
  ${inv==='corp'?`<div class="fg" style="margin-top:8px">${fld('Firma ünvanı','fu','text','full')}${fld('Vergi dairesi','vd')}${fld('Vergi numarası','vn')}</div>`:''}</div>
  <div class="fs"><h3>Ödeme yöntemi</h3>
+ ${b2b?`<label class="opt"><input type="radio" name="pay" value="cari" ${pay==='cari'?'checked':''}><span><b>Cari hesaba yaz (${FIRM.vade} gün vade)</b><small>Kullanılabilir limit: ${tl(FIRM.lim-FIRM.bak)}. Fatura firmanıza kesilir, ödeme vadede yapılır.</small></span></label>`:''}
  <label class="opt"><input type="radio" name="pay" value="card" ${pay==='card'?'checked':''}><span><b>Kredi / banka kartı</b><small>Tek çekim veya 9 aya kadar taksit. Kart bilgileri bu sitede değil, iyzico/PayTR'nin 3D Secure güvenli ödeme ekranında girilir.</small></span></label>
  <label class="opt"><input type="radio" name="pay" value="eft" ${pay==='eft'?'checked':''}><span><b>Havale / EFT</b><small>Sipariş sonrası IBAN gösterilir, ödeme gelince kargolanır.</small></span></label>
  <label style="display:flex;gap:10px;font-size:14px;margin-top:8px;align-items:flex-start"><input type="checkbox" required style="width:18px;height:18px;accent-color:var(--ac);margin-top:2px"> <span>Ön bilgilendirme formunu ve mesafeli satış sözleşmesini okudum, onaylıyorum.</span></label></div>
@@ -677,15 +716,41 @@ function done(){
  const o=view.order;
  return `<div class="ok"><div class="c"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
  <h1>Siparişin alındı</h1><p>Sipariş numaran <b>${o.no}</b>. Onay e-postası ve SMS gönderildi.</p>
- <p style="color:var(--mut)">${o.dl==='store'?'Siparişin hazırlandığında mağazadan teslim alabilirsin, SMS ile haber vereceğiz.':'Kargoya verildiğinde takip numarası SMS ile gelecek.'} ${o.pay==='eft'?'Havale bilgileri e-postanda.':''} E-faturan e-posta adresine gönderilecek.</p>
+ <p style="color:var(--mut)">${o.dl==='store'?'Siparişin hazırlandığında mağazadan teslim alabilirsin, SMS ile haber vereceğiz.':'Kargoya verildiğinde takip numarası SMS ile gelecek.'} ${o.pay==='eft'?'Havale bilgileri e-postanda.':o.pay==='cari'?`Tutar ${FIRM.n} cari hesabına ${FIRM.vade} gün vadeyle yazıldı.`:''} E-faturan e-posta adresine gönderilecek.</p>
  <p style="font:800 26px 'Inter Tight';margin:20px 0">${tl(o.tot)}</p>
  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn" data-go="home">Ana sayfaya dön</button><button class="btn g" data-go="acc">Siparişlerim</button></div>
  <p class="note">Demo: bu ekran gerçek sitede ödeme başarılı olduğunda görünür.</p></div>`;
 }
+const FIRM={n:'Örnek Yapı Malzemeleri Ltd.',k:'BAY-0142',g:'B grubu bayi',isk:18,lim:50000,bak:18450,vade:30,son:'05.01.2027',tem:'Alp Eren Çakar'};
+const BORD=[{no:'ALK-B-2391',t:'12.12.2026',items:[[10,24],[7,5],[13,50]],d:'Teslim edildi'},{no:'ALK-B-2350',t:'28.11.2026',items:[[8,6],[19,24],[15,10]],d:'Teslim edildi'},{no:'ALK-B-2288',t:'14.11.2026',items:[[1,2],[14,4]],d:'Teslim edildi'}];
+const CARI=[['12.12.2026','Fatura · ALK-B-2391',-6402.6],['01.12.2026','Ödeme · Havale',10000],['28.11.2026','Fatura · ALK-B-2350',-5213.5],['14.11.2026','Fatura · ALK-B-2288',-6584.4]];
+const ordTot=o=>o.items.reduce((s,x)=>s+pp(x[0]).p*B2B*x[1],0);
 function acc(){
- return `<div class="w" style="max-width:900px;padding-block:40px"><h1 style="font-size:38px;font-weight:800;margin-bottom:20px">Hesabım</h1>
- <div class="fg"><div class="fs"><h3>Müşteri girişi</h3><p style="color:var(--mut)">Siparişlerini takip et, adreslerini kaydet, eski siparişini tek tıkla tekrarla.</p><button class="btn" data-msg="Demo: giriş ve üyelik e-ticaret altyapısıyla birlikte gelir.">Giriş yap</button></div>
- <div class="fs"><h3>Bayi başvurusu</h3><p style="color:var(--mut)">Vergi levhanı yükle, onaylandıktan sonra bayi fiyatlarıyla alışveriş yap.</p><button class="btn g" data-msg="Demo: başvuru formu gerçek sitede vergi levhası yüklemeli olacak.">Başvuru yap</button></div></div></div>`;
+ if(b2b)return bayi();
+ return `<div class="w" style="max-width:980px;padding-block:40px"><h1 style="font-size:38px;font-weight:800;margin-bottom:20px">Giriş</h1>
+ <div class="fg"><div class="fs"><h3>Müşteri girişi</h3><p style="color:var(--mut)">Siparişlerini takip et, adreslerini kaydet, eski siparişini tek tıkla tekrarla. Üye olmadan da alışveriş yapabilirsin.</p><button class="btn g" data-msg="Demo: müşteri girişi gerçek sitede altyapıyla birlikte gelir.">Müşteri girişi</button></div>
+ <div class="fs bay"><h3>Bayi girişi</h3><p style="color:var(--mut)">Onaylı bayiler giriş yaptığında tüm ürünlerde bayiye özel fiyatları, cari hesabını, hızlı sipariş ekranını ve geçmiş siparişlerini görür.</p><button class="btn" data-bayi="in">Demo bayi hesabıyla giriş yap</button><p class="note">Demo: şifre istenmez, örnek bir bayi hesabıyla açılır.</p></div></div>
+ <div class="fs"><h3>Bayi başvurusu</h3><p style="color:var(--mut);margin-top:0">Esnaf, usta ve kurumsal alıcılar vergi levhasıyla başvurur. İşletme başvuruyu onaylayınca bayi grubu ve iskonto oranı tanımlanır.</p>
+ <ol class="bsteps"><li><b>Başvuru</b><span>Firma, vergi no, vergi levhası</span></li><li><b>Onay</b><span>İşletme inceler, bayi grubu atar</span></li><li><b>Giriş</b><span>Bayi fiyatları ve cari hesap açılır</span></li></ol>
+ <button class="btn g" data-msg="Demo: gerçek sitede vergi levhası yüklemeli başvuru formu olacak.">Başvuru formu</button></div></div>`;
+}
+function bayi(){
+ const kul=FIRM.lim-FIRM.bak,pct=FIRM.bak/FIRM.lim*100;
+ const rows=P.map(p=>`<tr><td><button class="pn" data-p="${p.id}">${p.n}</button><small>${p.b} · ALK-${String(p.id).padStart(4,'0')}</small></td><td>${p.pk}</td><td><s>${tl(p.p)}</s><b>${tl(price(p))}</b></td><td>${p.s?`<span class="gr">${p.s} stok</span>`:'<span class="no">Yok</span>'}</td><td><input type="number" min="0" value="0" id="qa${p.id}" aria-label="${p.n} adet" ${p.s?'':'disabled'}></td></tr>`).join('');
+ return `<div class="w bp-w"><div class="crumb"><button data-go="home">Ana sayfa</button> › Bayi paneli</div>
+ <div class="bp-hd"><div><p class="kick">${FIRM.g} · Bayi kodu ${FIRM.k}</p><h1>${FIRM.n}</h1><p class="bp-s">Tüm ürünlerde <b>%${FIRM.isk} bayi iskontosu</b> uygulanıyor · Müşteri temsilciniz: ${FIRM.tem}</p></div><button class="btn g" data-bayi="out">Çıkış yap</button></div>
+ <div class="bp-cards">
+  <div><small>Cari bakiye (borç)</small><b>${tl(FIRM.bak)}</b><span>Son ödeme tarihi ${FIRM.son}</span></div>
+  <div><small>Kredi limiti</small><b>${tl(FIRM.lim)}</b><div class="bp-bar"><i style="width:${pct}%"></i></div><span>Kullanılabilir: ${tl(kul)}</span></div>
+  <div><small>Ödeme vadesi</small><b>${FIRM.vade} gün</b><span>Siparişler cari hesaba yazılır</span></div>
+  <div><small>Bu ayki alım</small><b>${tl(ordTot(BORD[0]))}</b><span>1 sipariş</span></div></div>
+ <section class="bp-sec"><div class="sh"><h2>Hızlı sipariş</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" data-msg="Demo: gerçek sitede bayi fiyat listesi Excel ve PDF olarak indirilebilir.">Fiyat listesini indir</button><button class="btn" data-qall>Seçilenleri sepete ekle</button></div></div>
+  <p class="note" style="margin-top:-8px">Adetleri yaz, tek tıkla sepete ekle. Fiyatlar bayi fiyatıdır, KDV dahildir.</p>
+  <div class="scroll"><table class="bp-tb"><thead><tr><th>Ürün</th><th>Satış birimi</th><th>Bayi fiyatı</th><th>Stok</th><th>Adet</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+ <div class="bp-two">
+ <section class="bp-sec"><div class="sh"><h2>Son siparişler</h2></div>${BORD.map(o=>`<div class="bp-ord"><div><b>${o.no}</b><small>${o.t} · ${o.items.length} kalem · ${o.d}</small><span>${o.items.map(x=>`${x[1]} × ${pp(x[0]).n}`).join(', ')}</span></div><div><b>${tl(ordTot(o))}</b><button class="btn g" data-ro="${o.no}">Tekrar sipariş</button></div></div>`).join('')}</section>
+ <section class="bp-sec"><div class="sh"><h2>Cari hareketler</h2></div><div class="bp-cari">${CARI.map(c=>`<div><span>${c[0]}</span><b>${c[1]}</b><em class="${c[2]<0?'no':'gr'}">${c[2]<0?'−':'+'}${tl(Math.abs(c[2]))}</em></div>`).join('')}<div class="bp-tot"><span></span><b>Güncel bakiye</b><em class="no">−${tl(FIRM.bak)}</em></div></div></section></div>
+ <p class="note">Firma adı, cari bakiye, limit ve sipariş geçmişi örnektir. Gerçek sitede muhasebe programı veya altyapının B2B modülüyle eşleşir.</p></div>`;
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(top=true){
@@ -696,6 +761,9 @@ function render(top=true){
  closeDr();
  $('#fc').innerHTML=C.slice(0,5).map(c=>`<button data-c="${c.id}">${c.n}</button>`).join('');
  $('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);
+ $('#b2bt').innerHTML=b2b?`<b>Bayi: ${FIRM.n}</b> · <button data-go="acc">Bayi paneli</button> · <button data-bayi="out">Çıkış</button>`:`<button data-bayi="in">Bayi girişi (demo)</button>`;
+ $('#accb .lbl').textContent=b2b?'Bayi paneli':'Giriş / Üye ol';
+ document.body.classList.toggle('isb2b',b2b);
  if(top)window.scrollTo(0,0);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
  if(v==='home')initHome();
@@ -722,6 +790,9 @@ document.addEventListener('click',e=>{
  else if(d.cq){const it=cart.find(i=>i.id===+d.cq);it.q+= +d.d;if(it.q<1)cart=cart.filter(i=>i!==it);save();render(false)}
  else if(d.rm){cart=cart.filter(i=>i.id!==+d.rm);save();render(false)}
  else if(d.msg){toast(d.msg,false)}
+ else if(d.bayi){b2b=d.bayi==='in';if(!b2b&&view.inv==='corp')view.inv='ind';if(b2b){view={v:'acc'};render()}else{view={v:'home'};render()}toast(b2b?`Hoş geldiniz, ${FIRM.n}. Bayi fiyatları açıldı.`:'Bayi hesabından çıkış yapıldı, perakende fiyatlar gösteriliyor.',false)}
+ else if(d.ro!=null){const o=BORD.find(x=>x.no===d.ro);o.items.forEach(x=>{const it=cart.find(i=>i.id===x[0]);if(it)it.q+=x[1];else cart.push({id:x[0],q:x[1]})});save();$('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);toast(`${o.no} siparişindeki ${o.items.length} kalem sepete eklendi.`)}
+ else if(d.qall!=null){let n=0;P.forEach(p=>{const i=document.getElementById('qa'+p.id);const q=i?parseInt(i.value)||0:0;if(q>0){n++;const it=cart.find(c=>c.id===p.id);if(it)it.q+=q;else cart.push({id:p.id,q});i.value=0}});save();$('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);toast(n?`${n} kalem sepete eklendi.`:'Önce adet yaz.',!!n)}
 });
 document.addEventListener('change',e=>{
  const t=e.target;
@@ -734,7 +805,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();
  if(e.target.id==='sf'){const q=$('#q').value.trim();if(q){view={v:'list',c:'all',q};render()}}
- if(e.target.id==='cf'){const t=totals();view={v:'done',order:{no:'ALK-'+(Date.now()%1000000),tot:t.tot,dl:view.dl||'cargo',pay:view.pay||'card'}};cart=[];save();render()}
+ if(e.target.id==='cf'){const t=totals();view={v:'done',order:{no:'ALK-'+(Date.now()%1000000),tot:t.tot,dl:view.dl||'cargo',pay:view.pay||(b2b?'cari':'card')}};cart=[];save();render()}
 });
 render();
 }
