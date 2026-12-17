@@ -790,7 +790,7 @@ document.addEventListener('click',e=>{
  else if(d.cq){const it=cart.find(i=>i.id===+d.cq);it.q+= +d.d;if(it.q<1)cart=cart.filter(i=>i!==it);save();render(false)}
  else if(d.rm){cart=cart.filter(i=>i.id!==+d.rm);save();render(false)}
  else if(d.msg){toast(d.msg,false)}
- else if(d.bayi){b2b=d.bayi==='in';if(!b2b&&view.inv==='corp')view.inv='ind';if(b2b){view={v:'acc'};render()}else{view={v:'home'};render()}toast(b2b?`Hoş geldiniz, ${FIRM.n}. Bayi fiyatları açıldı.`:'Bayi hesabından çıkış yapıldı, perakende fiyatlar gösteriliyor.',false)}
+ else if(d.bayi){b2b=d.bayi==='in';if(!b2b&&view.inv==='corp')view.inv='ind';if(b2b){view={v:'acc'};render()}else{view={v:'home'};render()}toast(b2b?`Hoş geldiniz, ${FIRM.n} Bayi fiyatları açıldı.`:'Bayi hesabından çıkış yapıldı, perakende fiyatlar gösteriliyor.',false)}
  else if(d.ro!=null){const o=BORD.find(x=>x.no===d.ro);o.items.forEach(x=>{const it=cart.find(i=>i.id===x[0]);if(it)it.q+=x[1];else cart.push({id:x[0],q:x[1]})});save();$('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);toast(`${o.no} siparişindeki ${o.items.length} kalem sepete eklendi.`)}
  else if(d.qall!=null){let n=0;P.forEach(p=>{const i=document.getElementById('qa'+p.id);const q=i?parseInt(i.value)||0:0;if(q>0){n++;const it=cart.find(c=>c.id===p.id);if(it)it.q+=q;else cart.push({id:p.id,q});i.value=0}});save();$('#cc').textContent=cart.reduce((s,i)=>s+i.q,0);toast(n?`${n} kalem sepete eklendi.`:'Önce adet yaz.',!!n)}
 });
